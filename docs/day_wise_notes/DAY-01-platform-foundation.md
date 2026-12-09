@@ -32,39 +32,36 @@ Before developing ingestion pipelines, we needed to establish:
 
 The initial platform architecture:
 
+```text
 Azure Subscription
-|
-+-- Resource Group
-\|     |
-\|     +-- Azure Data Lake Storage Gen2
-\|     |
-\|     +-- Azure Databricks Workspace
-\|     |
-\|     +-- Databricks Access Connector
-|
-+-- Azure Databricks
-|
-+-- Unity Catalog
-\|     |
-\|     +-- pharmaflow_dev
-\|           |
-\|           +-- bronze
-\|           +-- silver
-\|           +-- gold
-\|           +-- ops
-|
-+-- Managed Identity
-|
-+-- PySpark / Delta Lake
-|
-+-- GitHub Integration
+└── Resource Group
+    ├── Azure Data Lake Storage Gen2
+    ├── Azure Databricks Workspace
+    └── Databricks Access Connector
 
-Future orchestration:
+### Databricks & Data Platform
+
+Azure Databricks
+└── Unity Catalog
+    └── pharmaflow_dev
+        ├── bronze
+        ├── silver
+        ├── gold
+        └── ops
+
+### Supporting Components
+
+- Managed Identity
+- PySpark
+- Delta Lake
+- GitHub Integration
+
+### Future Orchestration
+
 Azure Data Factory
-|
-+-- Ingestion pipelines
-|
-+-- Databricks transformations
+├── Ingestion Pipelines
+└── Databricks Transformations
+```
 
 # 3. Azure Resource Configuration
 
